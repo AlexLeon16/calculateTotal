@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты - Кредитный калькулятор</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jasmine/3.1.0/jasmine.css">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .jasmine_html-reporter {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Домашнее задание к лекции 1. «Основные понятия»</h1>
+            <p>Калькулятор ипотеки — <strong>8 тестов</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function calculateTotalMortgage(percent, contribution, amount, countMonths) {
+            const p = parseFloat(percent);
+            const c = parseFloat(contribution);
+            const a = parseFloat(amount);
+            const n = parseFloat(countMonths);
+            
+            if (isNaN(p) || isNaN(c) || isNaN(a) || isNaN(n)) {
+                return false;
+            }
+            
+            const loanBody = a - c;
+            if (loanBody <= 0) return 0;
+            
+            const monthlyRate = p / 100 / 12;
+            const monthlyPayment = loanBody * (monthlyRate + (monthlyRate / (Math.pow(1 + monthlyRate, n) - 1)));
+            const totalPayment = monthlyPayment * n;
+            
+            return Math.round(totalPayment * 100) / 100;
+        }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jasmine/3.1.0/jasmine.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jasmine/3.1.0/jasmine-html.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jasmine/3.1.0/boot.js"></script>
+
+    <script>
+        describe("Домашнее задание к занятию 1. «Основные понятия»", function() {
+            
+            describe("Задача №2. Функция должна:", function() {
+                
+                it("верно считать кредит: кейс #1", function() {
+                    expect(calculateTotalMortgage(10, 0, 50000, 12)).toBe(52749.53);
+                });
+                
+                it("верно считать кредит: кейс #2", function() {
+                    expect(calculateTotalMortgage(10, 1000, 50000, 12)).toBe(51694.54);
+                });
+                
+                it("верно считать кредит: кейс #3", function() {
+                    expect(calculateTotalMortgage(10, 0, 20000, 24)).toBe(22149.56);
+                });
+                
+                it("верно считать кредит: кейс #4", function() {
+                    expect(calculateTotalMortgage(10, 1000, 20000, 24)).toBe(21042.09);
+                });
+                
+                it("верно считать кредит: кейс #5", function() {
+                    expect(calculateTotalMortgage(10, 20000, 20000, 24)).toBe(0);
+                });
+                
+                it("верно считать кредит: кейс #6", function() {
+                    expect(calculateTotalMortgage(10, 0, 10000, 36)).toBe(11616.19);
+                });
+                
+                it("верно считать кредит: кейс #7", function() {
+                    expect(calculateTotalMortgage(15, 0, 10000, 36)).toBe(12479.52);
+                });
+                
+                it("должна вернуть false при нечисловых значениях", function() {
+                    expect(calculateTotalMortgage("abc", 0, 50000, 12)).toBe(false);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
